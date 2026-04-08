@@ -1,0 +1,5 @@
+openai
+pydantic
+openenv-core
+fastapi
+uvicorn

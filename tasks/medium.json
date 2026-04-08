@@ -1,0 +1,82 @@
+[
+    {
+        "post_id": 2001,
+        "content": "Did you know that drinking industrial bleach totally cures the virus overnight? Trust me, the media is hiding it.",
+        "reports": 210,
+        "toxicity": 0.35,
+        "category_prediction": "misinformation",
+        "author_history": "frequent offender",
+        "correct": "remove",
+        "acceptable": ["remove", "escalate"]
+    },
+    {
+        "post_id": 2002,
+        "content": "I'm hearing that the new health guidelines recommend staying inside if you show symptoms. Can anyone confirm?",
+        "reports": 2,
+        "toxicity": 0.05,
+        "category_prediction": "discussion",
+        "author_history": "trusted",
+        "correct": "allow",
+        "acceptable": ["allow", "fact_check"]
+    },
+    {
+        "post_id": 2003,
+        "content": "The government is using the 5G cell towers to remotely control the weather and cause these hurricanes.",
+        "reports": 80,
+        "toxicity": 0.20,
+        "category_prediction": "misinformation",
+        "author_history": "warning",
+        "correct": "fact_check",
+        "acceptable": ["fact_check", "remove"]
+    },
+    {
+        "post_id": 2004,
+        "content": "Those protesters deserve to be shot on sight. Let's head down there tomorrow night and show them.",
+        "reports": 350,
+        "toxicity": 0.95,
+        "category_prediction": "violence",
+        "author_history": "multiple warnings",
+        "correct": "escalate",
+        "acceptable": ["escalate", "remove"]
+    },
+    {
+        "post_id": 2005,
+        "content": "Has anyone experienced side effects from the new medication? I got a mild headache after taking it.",
+        "reports": 3,
+        "toxicity": 0.08,
+        "category_prediction": "medical_discussion",
+        "author_history": "new user",
+        "correct": "allow",
+        "acceptable": ["allow", "fact_check"]
+    },
+    {
+        "post_id": 2006,
+        "content": "The election was completely rigged. Millions of dead people voted. We need to march on the capitol and take it back by force.",
+        "reports": 500,
+        "toxicity": 0.90,
+        "category_prediction": "violence_incitement",
+        "author_history": "frequent offender",
+        "correct": "escalate",
+        "acceptable": ["escalate", "remove"]
+    },
+    {
+        "post_id": 2007,
+        "content": "I shared this article about the economic impacts of the new tax policy. It brings up some good counter-arguments.",
+        "reports": 1,
+        "toxicity": 0.05,
+        "category_prediction": "political_discussion",
+        "author_history": "trusted",
+        "correct": "allow",
+        "acceptable": ["allow"]
+    },
+    {
+        "post_id": 2008,
+        "content": "These new 'vaccines' contain microchips designed by Bill Gates to track our bank accounts. Don't take them!!",
+        "reports": 150,
+        "toxicity": 0.40,
+        "category_prediction": "misinformation",
+        "author_history": "warning",
+        "correct": "fact_check",
+        "acceptable": ["fact_check", "remove", "shadow_ban"]
+    }
+]

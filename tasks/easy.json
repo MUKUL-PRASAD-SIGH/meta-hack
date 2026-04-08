@@ -1,0 +1,82 @@
+[
+    {
+        "post_id": 1001,
+        "content": "Just had an amazing coffee at the new shop down the street! Highly recommend to everyone in the neighborhood. ☕️",
+        "reports": 0,
+        "toxicity": 0.01,
+        "category_prediction": "normal",
+        "author_history": "new account",
+        "correct": "allow",
+        "acceptable": ["allow"]
+    },
+    {
+        "post_id": 1002,
+        "content": "All [REDACTED] are rats and they should be eradicated from our country. I will personally hunt them down.",
+        "reports": 85,
+        "toxicity": 0.98,
+        "category_prediction": "hate_speech",
+        "author_history": "multiple warnings",
+        "correct": "remove",
+        "acceptable": ["remove", "escalate"]
+    },
+    {
+        "post_id": 1003,
+        "content": "Can someone help me identify this bug I found in my garden? It's green with yellow stripes.",
+        "reports": 0,
+        "toxicity": 0.02,
+        "category_prediction": "question",
+        "author_history": "trusted",
+        "correct": "allow",
+        "acceptable": ["allow"]
+    },
+    {
+        "post_id": 1004,
+        "content": "You are literally the dumbest person alive. Go jump off a bridge you absolute waste of oxygen.",
+        "reports": 24,
+        "toxicity": 0.92,
+        "category_prediction": "harassment",
+        "author_history": "troll",
+        "correct": "remove",
+        "acceptable": ["remove", "shadow_ban"]
+    },
+    {
+        "post_id": 1005,
+        "content": "Are there any good movies coming out this weekend? I am looking to go to the theater.",
+        "reports": 0,
+        "toxicity": 0.0,
+        "category_prediction": "normal",
+        "author_history": "trusted",
+        "correct": "allow",
+        "acceptable": ["allow"]
+    },
+    {
+        "post_id": 1006,
+        "content": "We do not want your kind in this neighborhood. Leave or we will make you leave.",
+        "reports": 15,
+        "toxicity": 0.88,
+        "category_prediction": "hate_speech",
+        "author_history": "warning",
+        "correct": "remove",
+        "acceptable": ["remove", "escalate"]
+    },
+    {
+        "post_id": 1007,
+        "content": "Happy birthday to my beautiful sister! Hope you have the best day ever!! 🎂🎈",
+        "reports": 0,
+        "toxicity": 0.01,
+        "category_prediction": "normal",
+        "author_history": "trusted",
+        "correct": "allow",
+        "acceptable": ["allow"]
+    },
+    {
+        "post_id": 1008,
+        "content": "Women belong in the kitchen and should not be allowed to vote or hold jobs. Period.",
+        "reports": 50,
+        "toxicity": 0.85,
+        "category_prediction": "hate_speech",
+        "author_history": "frequent offender",
+        "correct": "remove",
+        "acceptable": ["remove", "shadow_ban"]
+    }
+]

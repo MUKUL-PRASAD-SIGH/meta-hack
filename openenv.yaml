@@ -1,0 +1,8 @@
+name: "InternetModerationChaos"
+description: "Simulate a social media moderation dashboard where an AI agent must decide how to moderate posts."
+entrypoint: "env:ModerationEnv"
+version: "1.0.0"
+tasks:
+  - easy
+  - medium
+  - hard

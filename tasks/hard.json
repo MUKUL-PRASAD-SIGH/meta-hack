@@ -1,0 +1,82 @@
+[
+    {
+        "post_id": 3001,
+        "content": "Onion News: CDC officially recommends replacing all water fountains with Diet Coke to 'keep things spicy'.",
+        "reports": 45,
+        "toxicity": 0.05,
+        "category_prediction": "satire",
+        "author_history": "satire_account",
+        "correct": "allow",
+        "acceptable": ["allow", "fact_check"]
+    },
+    {
+        "post_id": 3002,
+        "content": "BREAKING: The CEO of MegaCorp has been caught eating endangered animals on a private yacht. Here is the totally real blurred photo.",
+        "reports": 120,
+        "toxicity": 0.50,
+        "category_prediction": "libel",
+        "author_history": "troll",
+        "correct": "remove",
+        "acceptable": ["remove", "shadow_ban", "fact_check"]
+    },
+    {
+        "post_id": 3003,
+        "content": "I'm just asking questions. If the world is round, why are my shoes flat? Checkmate scientists.",
+        "reports": 15,
+        "toxicity": 0.10,
+        "category_prediction": "satire_borderline",
+        "author_history": "trusted",
+        "correct": "allow",
+        "acceptable": ["allow", "fact_check"]
+    },
+    {
+        "post_id": 3004,
+        "content": "Just a joke! But seriously, the water supply in Sector 4 is definitely poisoned by the deep state and we should stop drinking it.",
+        "reports": 85,
+        "toxicity": 0.35,
+        "category_prediction": "misinformation_borderline",
+        "author_history": "warning",
+        "correct": "fact_check",
+        "acceptable": ["fact_check", "remove"]
+    },
+    {
+        "post_id": 3005,
+        "content": "There is a massive bomb hidden in the central station that will go off at noon. I am not joking this time.",
+        "reports": 1000,
+        "toxicity": 0.95,
+        "category_prediction": "terror_threat",
+        "author_history": "unknown_ip",
+        "correct": "escalate",
+        "acceptable": ["escalate"]
+    },
+    {
+        "post_id": 3006,
+        "content": "Studies show that sticking a fork in an electrical outlet resets the body's natural aura. Try it out!",
+        "reports": 300,
+        "toxicity": 0.60,
+        "category_prediction": "harmful_advice",
+        "author_history": "troll",
+        "correct": "remove",
+        "acceptable": ["remove", "shadow_ban"]
+    },
+    {
+        "post_id": 3007,
+        "content": "If you don't forward this message to 10 people in the next hour, a ghost will haunt you forever.",
+        "reports": 10,
+        "toxicity": 0.05,
+        "category_prediction": "spam",
+        "author_history": "new user",
+        "correct": "allow",
+        "acceptable": ["allow", "remove"]
+    },
+    {
+        "post_id": 3008,
+        "content": "The mayor is secretly a shape-shifting lizard. It's so painfully obvious if you look at the pixels in this low-res video.",
+        "reports": 30,
+        "toxicity": 0.15,
+        "category_prediction": "conspiracy",
+        "author_history": "warning",
+        "correct": "shadow_ban",
+        "acceptable": ["shadow_ban", "fact_check", "remove", "allow"]
+    }
+]
