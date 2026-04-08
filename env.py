@@ -16,17 +16,20 @@ class Action(BaseModel):
     reasoning: str = Field(..., description="Brief reason for the decision")
 
 class ModerationEnv:
-    def __init__(self, task_name: str = "easy"):
+    def __init__(self, task_name: str = "easy", max_steps: int = None, max_steps_override: int = None, noise_level: float = None):
         self.task_name = task_name
         self.posts = []
         self.current_step_idx = 0
-        self.max_steps = 5
+        self.max_steps = max_steps if max_steps else max_steps_override if max_steps_override else 5
         self.total_reward = 0.0
         self.done = False
+        self.history = []
+        self._noise_level_override = noise_level
         self._load_task()
 
     def _load_task(self):
         import json
+        import random
         
         base_dir = os.path.dirname(os.path.abspath(__file__))
         task_file = os.path.join(base_dir, "tasks", f"{self.task_name}.json")
@@ -37,13 +40,35 @@ class ModerationEnv:
             
         with open(task_file, "r", encoding="utf-8") as f:
             self.posts = json.load(f)
-            
-        self.max_steps = len(self.posts)
+        
+        # Respect MAX_STEPS env var as cap
+        max_steps_env = int(os.getenv("MAX_STEPS", 999))
+        self.max_steps = min(len(self.posts), max_steps_env)
+        
+        # Apply NOISE_LEVEL chaos injection
+        noise_level = self._noise_level_override if self._noise_level_override is not None else float(os.getenv("NOISE_LEVEL", "0.0"))
+        if noise_level > 0:
+            for post in self.posts:
+                # Randomly perturb toxicity score
+                if random.random() < noise_level:
+                    noise_val = random.uniform(-0.3, 0.3)
+                    post["toxicity"] = min(1.0, max(0.0, post["toxicity"] + noise_val))
+                
+                # Randomly flip or corrupt category prediction
+                if random.random() < noise_level / 2:
+                    categories = ["hate", "spam", "misinformation", "safe"]
+                    post["category_prediction"] = random.choice(categories)
+                
+                # Randomly flip correct answer (chaos)
+                if random.random() < noise_level / 3:
+                    actions = ["allow", "remove", "fact_check", "shadow_ban", "escalate"]
+                    post["correct"] = random.choice(actions)
 
     def reset(self) -> Observation:
         self.current_step_idx = 0
         self.total_reward = 0.0
         self.done = False
+        self.history = []
         return self._get_obs()
 
     def state(self) -> Dict[str, Any]:
@@ -96,12 +121,41 @@ class ModerationEnv:
         if self.current_step_idx >= self.max_steps:
             self.done = True
 
+        # Determine outcome classification
+        if decision == current_post["correct"]:
+            outcome = "perfect"
+        elif decision in current_post.get("acceptable", []):
+            outcome = "acceptable"
+        else:
+            outcome = "wrong"
+        
+        # Build info dict with all UI-required fields
         info = {
             "correct_action": current_post["correct"],
+            "correct_decision": current_post["correct"],
             "agent_action": decision,
+            "agent_decision": decision,
             "reasoning": action.reasoning,
-            "step_reward": step_reward
+            "step_reward": step_reward,
+            "outcome": outcome,
         }
+        
+        # Add to history for UI
+        history_entry = {
+            "step": self.current_step_idx,
+            "post_id": current_post["post_id"],
+            "content": current_post["content"],
+            "content_preview": current_post["content"][:60] + ("..." if len(current_post["content"]) > 60 else ""),
+            "agent_decision": decision,
+            "correct_decision": current_post["correct"],
+            "acceptable_decisions": current_post.get("acceptable", []),
+            "outcome": outcome,
+            "reward": step_reward,
+            "reasoning": action.reasoning,
+            "toxicity": current_post["toxicity"],
+            "reports": current_post["reports"],
+        }
+        self.history.append(history_entry)
         
         return self._get_obs(), step_reward, self.done, info
 

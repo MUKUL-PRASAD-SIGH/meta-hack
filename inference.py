@@ -7,7 +7,7 @@ from env import ModerationEnv, Action
 API_KEY = os.getenv("HF_TOKEN") or os.getenv("API_KEY")
 API_BASE_URL = os.getenv("API_BASE_URL", "https://api.openai.com/v1")
 MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4o-mini")
-TASK_NAME = os.getenv("TASK_NAME", "easy")
+TASK_NAME = os.getenv("TASK_NAME") or os.getenv("TASK_LEVEL", "easy")
 BENCHMARK = os.getenv("MY_ENV_V4_BENCHMARK", "internet_moderation_chaos")
 
 SYSTEM_PROMPT = textwrap.dedent(
