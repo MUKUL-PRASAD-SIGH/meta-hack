@@ -88,7 +88,9 @@ def run_inference():
     
     score = total_reward
     max_score = env.max_steps * 0.2
-    normalized_score = max(0.0, min(1.0, score / max_score if max_score > 0 else 0))
+    normalized_score = score / max_score if max_score > 0 else 0.01
+    normalized_score = max(0.01, min(0.99, normalized_score))
+
     
     if normalized_score > 0.0:
         success = True

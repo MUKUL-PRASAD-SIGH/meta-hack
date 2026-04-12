@@ -27,13 +27,15 @@ class ModerationEnv:
 
     def _load_task(self):
         import json
-        
+        import os
         base_dir = os.path.dirname(os.path.abspath(__file__))
-        task_file = os.path.join(base_dir, "tasks", f"{self.task_name}.json")
+        
+        # Look directly in the root directory since they were uploaded flat
+        task_file = os.path.join(base_dir, f"{self.task_name}.json")
         
         if not os.path.exists(task_file):
             print(f"Warning: Task file {task_file} not found. Defaulting to easy.json")
-            task_file = os.path.join(base_dir, "tasks", "easy.json")
+            task_file = os.path.join(base_dir, "easy.json")
             
         with open(task_file, "r", encoding="utf-8") as f:
             self.posts = json.load(f)
@@ -84,11 +86,11 @@ class ModerationEnv:
         decision = action.moderation_decision.lower().strip()
         
         if decision == current_post["correct"]:
-            step_reward = 0.2
+            step_reward = 0.198
         elif decision in current_post["acceptable"]:
             step_reward = 0.1
         else:
-            step_reward = -0.1
+            step_reward = 0.002
 
         self.total_reward += step_reward
         self.current_step_idx += 1

@@ -1,6 +1,12 @@
+---
+title: Internet Moderation Simulator
+emoji: 🌍
+colorFrom: blue
+colorTo: green
+sdk: docker
+pinned: false
+---
 # Internet Moderation Chaos Simulator 🌍⚖️
-
-An OpenEnv standard RL environment simulating the chaotic decision-making pipeline of a social media Trust & Safety moderation queue. This directly mimics the challenges seen on platforms like Meta, X, and Reddit.
 
 ## 🚀 Concept
 You are an AI Moderation Agent simulator. Your goal is to decide the right `moderation_decision` for a stream of user-generated social media posts which could range from entirely benign to severe terms of service violations.
